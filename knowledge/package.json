@@ -1,0 +1,8 @@
+{
+  "name": "baiyu-ytknowledge",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "youtube-knowledge-mcp": "3.1.1"
+  }
+}
