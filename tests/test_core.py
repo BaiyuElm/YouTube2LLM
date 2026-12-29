@@ -86,6 +86,12 @@ class MediaTests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertFalse(media.window(self.root, "ja", 1.8, 0.2))
 
+    def test_chinese_subtitle_keyword(self):
+        matches = media.window(self.root, "zh", 0, 4, "星星")
+        self.assertEqual(matches, [
+            {"start_ms": 2000, "end_ms": 3900, "text": "今晚，一起看星星吧。"},
+        ])
+
     def test_invalid_tracks(self):
         path = self.root / "bad.srt"
         for body in ["", "invalid", "1\n00:00:03,900 --> 00:00:04,001\npast end",
